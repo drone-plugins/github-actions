@@ -1,7 +1,7 @@
 FROM golang:1.26.10-alpine AS act-builder
 
 # Build act from source so it uses the patched Go toolchain (CVE-2026-111943)
-RUN CGO_ENABLED=0 GOBIN=/out go install -ldflags "-s -w -X main.version=0.2.89" github.com/nektos/act@v0.2.89
+RUN CGO_ENABLED=0 GOBIN=/out go install -ldflags "-s -w -X main.version=0.2.98" github.com/nektos/act@v0.2.98
 
 FROM docker:29.6.0-dind
 
